@@ -14,6 +14,12 @@ pip install -r requirements.txt
 
 Нужны `api_id` и `api_hash` от [my.telegram.org](https://my.telegram.org).
 
+Создайте файл `.env_test`, скопировав `env_example`, и заполните значения.
+
+```bash
+cp env_example .env_test
+```
+
 ```bash
 export TELEGRAM_API_ID=123456
 export TELEGRAM_API_HASH="0123456789abcdef0123456789abcdef"
@@ -24,6 +30,9 @@ export TELEGRAM_API_HASH="0123456789abcdef0123456789abcdef"
 ## Запуск
 
 ```bash
+set -a
+source .env_test
+set +a
 python parse.py <channel> --limit <count>
 ```
 
